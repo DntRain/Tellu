@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tellu</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+    <script type="module" src="/src/main.ts" defer></script>
+  </head>
+  <body>
+    <div id="app">
+
+      <!-- Menu bar -->
+      <div id="menubar">
+        <div class="menu" data-menu="file">
+          <span class="menu-label" data-i18n="menuFile">文件</span>
+          <div class="menu-dropdown">
+            <div class="menu-action" data-action="new-tab"><span data-i18n="actionNewTab">新建标签页</span><span class="shortcut">Ctrl+N</span></div>
+            <div class="menu-action" data-action="open"><span data-i18n="actionOpen">打开文件…</span><span class="shortcut">Ctrl+O</span></div>
+            <div class="menu-sep"></div>
+            <div class="menu-action" data-action="save"><span data-i18n="actionSave">保存</span><span class="shortcut">Ctrl+S</span></div>
+            <div class="menu-action" data-action="save-as"><span data-i18n="actionSaveAs">另存为…</span><span class="shortcut">Ctrl+Shift+S</span></div>
+            <div class="menu-sep"></div>
+            <div class="menu-action" data-action="close-tab"><span data-i18n="actionCloseTab">关闭标签页</span><span class="shortcut">Ctrl+W</span></div>
+          </div>
+        </div>
+
+        <div class="menu" data-menu="edit">
+          <span class="menu-label" data-i18n="menuEdit">编辑</span>
+          <div class="menu-dropdown">
+            <div class="menu-action" data-action="undo"><span data-i18n="actionUndo">撤销</span><span class="shortcut">Ctrl+Z</span></div>
+            <div class="menu-action" data-action="redo"><span data-i18n="actionRedo">重做</span><span class="shortcut">Ctrl+Y</span></div>
+            <div class="menu-sep"></div>
+            <div class="menu-action" data-action="select-all"><span data-i18n="actionSelectAll">全选</span><span class="shortcut">Ctrl+A</span></div>
+            <div class="menu-sep"></div>
+            <div class="menu-action" data-action="focus-center"><span data-i18n="actionFocusCenter">回位</span><span class="shortcut">Ctrl+L</span></div>
+            <div class="menu-action" data-action="typewriter"><span data-i18n="actionTypewriter">打字聚焦</span><span class="shortcut">Ctrl+T</span></div>
+          </div>
+        </div>
+
+        <div class="menu" data-menu="view">
+          <span class="menu-label" data-i18n="menuView">视图</span>
+          <div class="menu-dropdown">
+            <div class="menu-action" data-action="zoom-in"><span data-i18n="actionZoomIn">放大</span><span class="shortcut">Ctrl+=</span></div>
+            <div class="menu-action" data-action="zoom-out"><span data-i18n="actionZoomOut">缩小</span><span class="shortcut">Ctrl+−</span></div>
+            <div class="menu-sep"></div>
+            <div class="menu-action" data-action="toggle-theme"><span data-i18n="actionToggleTheme">切换主题</span></div>
+            <div class="menu-action" data-action="toggle-layout"><span data-i18n="actionToVert">竖排文字</span></div>
+            <div class="menu-sep"></div>
+            <div class="menu-action" data-action="lang-zh">中文</div>
+            <div class="menu-action" data-action="lang-ja">日本語</div>
+            <div class="menu-action" data-action="lang-en">English</div>
+          </div>
+        </div>
+
+        <span id="char-count">0 字</span>
+
+        <div id="win-controls">
+          <button id="btn-minimize" title="最小化">─</button>
+          <button id="btn-maximize" title="最大化">□</button>
+          <button id="btn-close" title="关闭">✕</button>
+        </div>
+      </div>
+
+      <!-- Tab bar -->
+      <div id="tab-bar">
+        <div id="tabs"></div>
+        <button id="btn-new-tab" title="新建标签页">＋</button>
+      </div>
+
+      <!-- Welcome / Tutorial -->
+      <div id="welcome">
+        <canvas id="welcome-bg-canvas"></canvas>
+        <button id="btn-skip-welcome" data-i18n="welcomeSkip">跳过</button>
+        <div id="welcome-inner">
+          <div id="welcome-header">
+            <div id="welcome-title-grid">
+              <div class="wtc" data-dist="2"></div><div class="wtc" data-dist="1"></div><div class="wtc" data-dist="2"></div><div class="wtc" data-dist="3"></div><div class="wtc" data-dist="4"></div><div class="wtc" data-dist="5"></div><div class="wtc" data-dist="6"></div>
+              <div class="wtc" data-dist="1"></div><div class="wtc wtc-cursor">T</div><div class="wtc wtc-char" data-dist="1">e</div><div class="wtc wtc-char" data-dist="3">l</div><div class="wtc wtc-char" data-dist="4">l</div><div class="wtc wtc-char" data-dist="5">u</div><div class="wtc" data-dist="6"></div>
+              <div class="wtc" data-dist="2"></div><div class="wtc" data-dist="1"></div><div class="wtc" data-dist="2"></div><div class="wtc" data-dist="3"></div><div class="wtc" data-dist="4"></div><div class="wtc" data-dist="5"></div><div class="wtc" data-dist="6"></div>
+            </div>
+            <p id="welcome-sub" data-i18n="welcomeSub">方格文络</p>
+          </div>
+          <div id="welcome-body-grid">
+            <div id="welcome-body">
+              <div id="shortcut-grid">
+                <div class="sc-group">
+                  <div class="sc-heading" data-i18n="scFile">文件</div>
+                  <div class="sc-row"><kbd>Ctrl N</kbd><span data-i18n="scNewTab">新建标签页</span></div>
+                  <div class="sc-row"><kbd>Ctrl O</kbd><span data-i18n="scOpen">打开文件</span></div>
+                  <div class="sc-row"><kbd>Ctrl S</kbd><span data-i18n="scSave">保存</span></div>
+                  <div class="sc-row"><kbd>Ctrl Shift S</kbd><span data-i18n="scSaveAs">另存为</span></div>
+                  <div class="sc-row"><kbd>Ctrl W</kbd><span data-i18n="scCloseTab">关闭标签页</span></div>
+                </div>
+                <div class="sc-group">
+                  <div class="sc-heading" data-i18n="scEdit">编辑</div>
+                  <div class="sc-row"><kbd>Ctrl Z</kbd><span data-i18n="scUndo">撤销</span></div>
+                  <div class="sc-row"><kbd>Ctrl Y</kbd><span data-i18n="scRedo">重做</span></div>
+                  <div class="sc-row"><kbd>Ctrl A</kbd><span data-i18n="scSelectAll">全选</span></div>
+                </div>
+                <div class="sc-group">
+                  <div class="sc-heading" data-i18n="scView">视图</div>
+                  <div class="sc-row"><kbd>Ctrl L</kbd><span data-i18n="scCenter">回位居中（带动效）</span></div>
+                  <div class="sc-row"><kbd>Ctrl T</kbd><span data-i18n="scTypewriter">打字聚焦模式</span></div>
+                  <div class="sc-row"><kbd>Ctrl =</kbd><span data-i18n="scZoomIn">放大</span></div>
+                  <div class="sc-row"><kbd>Ctrl −</kbd><span data-i18n="scZoomOut">缩小</span></div>
+                  <div class="sc-row"><kbd data-i18n="scViewMenu">View 菜单</kbd><span data-i18n="scThemeLayout">切换主题 / 排版</span></div>
+                </div>
+                <div class="sc-group">
+                  <div class="sc-heading" data-i18n="scNavHead">导航与鼠标</div>
+                  <div class="sc-row"><kbd>← → ↑ ↓</kbd><span data-i18n="scArrows">移动光标</span></div>
+                  <div class="sc-row"><kbd>Home / End</kbd><span data-i18n="scHomeEnd">行首 / 行尾</span></div>
+                  <div class="sc-row"><kbd data-i18n="kbdLeftDrag">左键拖拽</kbd><span data-i18n="scLeftDrag">选中文字</span></div>
+                  <div class="sc-row"><kbd data-i18n="kbdMidDrag">中键拖拽</kbd><span data-i18n="scMidDrag">平移画布</span></div>
+                  <div class="sc-row"><kbd data-i18n="kbdWheel">滚轮</kbd><span data-i18n="scWheel">纵向滚动</span></div>
+                  <div class="sc-row"><kbd data-i18n="kbdShiftWheel">Shift 滚轮</kbd><span data-i18n="scShiftWheel">横向滚动</span></div>
+                </div>
+              </div>
+              <button id="btn-start-writing" data-i18n="welcomeStart">开始写作</button>
+            </div>
+          </div>
+        </div>
+        <div id="welcome-scroll-hint">↓</div>
+      </div>
+
+      <!-- Editor -->
+      <div id="editor-container">
+        <canvas id="grid-canvas"></canvas>
+        <textarea id="ime-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea>
+      </div>
+
+    </div>
+  </body>
+</html>
